@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32 System Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>⚡ ESP32 System Monitoring</h1>
+            <p class="subtitle">Monitor dan Kelola Perangkat ESP32 Anda</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Connection Panel -->
+            <section class="panel connection-panel">
+                <h2>🔗 Hubungkan ESP32</h2>
+                <div class="form-group">
+                    <label for="deviceId">Device ID:</label>
+                    <input type="text" id="deviceId" placeholder="esp32_001" value="esp32_001">
+                </div>
+                <div class="form-group">
+                    <label for="deviceName">Nama Device:</label>
+                    <input type="text" id="deviceName" placeholder="Rumah Saya" value="Rumah Saya">
+                </div>
+                <div class="form-group">
+                    <label for="ipAddress">Alamat IP ESP32:</label>
+                    <input type="text" id="ipAddress" placeholder="192.168.1.100" value="192.168.1.100">
+                </div>
+                <button class="btn btn-primary" onclick="connectDevice()">Hubungkan</button>
+                <div id="connectionStatus" class="connection-status"></div>
+            </section>
+
+            <!-- Devices Grid -->
+            <section class="devices-section">
+                <h2>📊 Perangkat Terhubung</h2>
+                <div id="devicesContainer" class="devices-grid">
+                    <div class="empty-state">
+                        <p>Belum ada perangkat yang terhubung</p>
+                        <p class="small-text">Hubungkan ESP32 Anda menggunakan form di atas</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 ESP32 System Monitoring. Dibuat dengan ❤️</p>
+        </footer>
+    </div>
+
+    <!-- Modal untuk detail device -->
+    <div id="deviceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalDeviceName">Detail Device</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Konten akan diisi dengan JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
